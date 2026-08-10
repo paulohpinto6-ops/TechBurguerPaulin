@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechBurger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="assets/" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav">
+      <button class="nav-tab active" data-view="cliente">🍔 <span>Cliente</span></button>
+      <button class="nav-tab" data-view="cozinha">👨‍🍳 <span>Cozinha</span></button>
+      <button class="nav-tab" data-view="dashboard">📊 <span>Dashboard</span></button>
+      <button class="nav-tab" data-view="relatorios">▣ <span>Relatórios</span></button>
+    </nav>
+
+    <div id="clienteView">
+      <header class="header">
+        <div>
+          <div class="logo"><span>Tech</span> Burger</div>
+          <div class="tagline">Artesanal · Rápido · Incrível</div>
+        </div>
+        <button class="cart-button" id="cartButton" aria-label="Carrinho">🛒<b id="cartCount">0</b></button>
+      </header>
+
+      <div class="categories" id="categories">
+        <button class="category active" data-category="Todos">Todos</button>
+        <button class="category" data-category="Clássicos">Clássicos</button>
+        <button class="category" data-category="Especiais">Especiais</button>
+        <button class="category" data-category="Vegano">Vegano</button>
+        <button class="category" data-category="Combos">Combos</button>
+      </div>
+
+      <section class="welcome">
+        <h1>Olá, bem-vindo! 👋</h1>
+        <p>O que você vai pedir hoje?</p>
+      </section>
+
+      <main class="product-grid" id="productGrid"></main>
+    </div>
+
+    <section class="alternate-view" id="cozinhaView">
+      <div class="page-head"><span class="back">Tech Burger</span><h1>Cozinha</h1><p>Pedidos em tempo real</p></div>
+      <div class="kitchen-grid">
+        <article class="order-card"><div><b>#1042</b><span class="status new">Novo</span></div><h3>Double Stack</h3><p>• sem cebola<br>• bacon crocante<br>• molho especial</p><button>Iniciar preparo</button></article>
+        <article class="order-card"><div><b>#1041</b><span class="status prep">Em preparo</span></div><h3>TechBurger Classic</h3><p>• queijo cheddar<br>• tomate<br>• cebola caramelizada</p><button>Marcar como pronto</button></article>
+      </div>
+    </section>
+
+    <section class="alternate-view" id="dashboardView">
+      <div class="page-head"><span class="back">Tech Burger</span><h1>Dashboard</h1><p>Visão geral das vendas</p></div>
+      <div class="stats"><div><small>Faturamento hoje</small><strong>R$ 1.284,60</strong></div><div><small>Pedidos</small><strong>38</strong></div><div><small>Ticket médio</small><strong>R$ 33,80</strong></div><div><small>Mais vendido</small><strong>Double Stack</strong></div></div>
+      <div class="chart"><h3>Vendas do dia</h3><div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:84%"></i><i style="height:66%"></i><i style="height:92%"></i></div></div>
+    </section>
+
+    <section class="alternate-view" id="relatoriosView">
+      <div class="page-head"><span class="back">Tech Burger</span><h1>Relatórios</h1><p>Relatório de vendas diário</p></div>
+      <div class="report"><div><span>Faturamento</span><b>R$ 1.284,60</b></div><div><span>Pix</span><b>R$ 642,30</b></div><div><span>Cartão</span><b>R$ 642,30</b></div><div><span>Produto mais vendido</span><b>Double Stack</b></div></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="close" id="closeModal">×</button>
+      <img id="modalImage" src="" alt="">
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <div class="option"><label>Ingredientes</label><span>Queijo cheddar</span><span>Alface</span><span>Tomate</span><span>Cebola caramelizada</span></div>
+      <div class="modal-bottom"><strong id="modalPrice"></strong><button id="modalAdd">Adicionar</button></div>
+    </div>
+  </div>
+
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-head"><h2>Seu carrinho</h2><button id="closeCart">×</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-total"><span>Total</span><b id="cartTotal">R$ 0,00</b></div>
+    <button class="checkout" id="checkout">Continuar para pagamento</button>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
